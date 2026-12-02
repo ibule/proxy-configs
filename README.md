@@ -66,7 +66,9 @@ python3 -B scripts/sync_adblock_rules.py
 
 ## 国内直连
 
-`main.conf` 在 AI、Siri/苹果及国外服务规则之后，引用 [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) 的 `direct.txt`（`DOMAIN-SET`）和 blackmatrix7 的 `China.list` 作为国内直连域名集合，让国内域名命中域名规则并用国内 DNS 解析，避免被境外 DNS 解析到海外节点后走代理。
+`main.conf` 在 AI、Siri/苹果及国外服务规则之后，引用 [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) 的 `direct.txt`（`DOMAIN-SET`）和 blackmatrix7 的 `China.list` 作为国内直连域名集合，让国内域名命中域名规则并用国内 DNS 解析，避免被境外 DNS 解析到海外节点后走代理。Global 代理集合保持在直连集合之前，避免与直连集合重叠的域名（如 sci-hub）被改成直连。
+
+针对 iPhone 上国内访问变慢，`[General]` 做了直连解析优化（只作用于直连通道，不动全局设置）：直连域名优先使用系统 DNS（`dns-direct-system = true`），`direct-dns-server` 使用普通 DNS `223.5.5.5,119.29.29.29` 而非 DoH 以省去 TLS 握手，直连解析失败不再改走代理（`dns-direct-fallback-proxy = false`）。全局备用 DNS、节点不支持 UDP 时的行为（`REJECT`）和 `GEOIP,CN` 兜底均保持原样，避免影响走代理的流量和未被域名清单收录的国内服务。
 
 ## Surge
 
