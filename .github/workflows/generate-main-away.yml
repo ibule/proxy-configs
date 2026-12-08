@@ -1,0 +1,52 @@
+name: Generate main-away.conf
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'shadowrocket/main.conf'
+      - 'scripts/generate-main-away.py'
+      - '.github/workflows/generate-main-away.yml'
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      
+      - name: Run generator
+        run: |
+          python3 scripts/generate-main-away.py
+      
+      - name: Check for changes
+        id: check_changes
+        run: |
+          if git diff --quiet shadowrocket/main-away.conf; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "No changes to main-away.conf"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "Changes detected in main-away.conf"
+          fi
+      
+      - name: Commit and push if changed
+        if: steps.check_changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add shadowrocket/main-away.conf
+          git commit -m "chore: auto-generate main-away.conf from main.conf [skip ci]"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
