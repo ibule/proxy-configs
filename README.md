@@ -2,6 +2,16 @@
 
 Shadowrocket 配置与规则集，入口为 `shadowrocket/main.conf`。
 
+## Shadowrocket 配置文件
+
+### 主配置文件维护
+
+**只需维护 `shadowrocket/main.conf`**，用于家庭 Wi-Fi 场景。
+
+`shadowrocket/main-away.conf` 由 GitHub Actions 自动从 `main.conf` 生成，用于蜂窝网络/外出场景（配合 Tailscale）。**请勿直接编辑 `main-away.conf`**。
+
+详细说明请参考 [shadowrocket/README.md](shadowrocket/README.md)。
+
 ## 富途、老虎、长桥规则自动更新
 
 GitHub Actions 工作流 **Sync broker rules** 每天北京时间 **10:23** 拉取上游，有变更时自动提交至默认分支。也可以在仓库 **Actions → Sync broker rules → Run workflow** 手动触发，选择默认分支。修改同步脚本、来源配置或本地补充规则并推送至 `main` 后也会触发。
