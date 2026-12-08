@@ -109,9 +109,14 @@ def modify_update_url(line):
 
 
 def insert_tailscale_rules(lines):
-    """Insert Tailscale rules at the top of [Rule] section."""
+    """Insert Tailscale rules at the top of [Rule] section.
+    
+    These TAILSCALE policy rules must be inserted BEFORE any DIRECT Tailscale
+    rules so that first-match wins for the away configuration.
+    """
     tailscale_rules = [
-        "# Tailscale rules for away configuration",
+        "# Tailscale rules for away configuration (using TAILSCALE policy)",
+        "# These must come BEFORE DIRECT Tailscale rules for first-match priority",
         "IP-CIDR,192.168.50.0/24,TAILSCALE,no-resolve",
         "IP-CIDR,100.64.0.0/10,TAILSCALE,no-resolve",
         "DOMAIN-SUFFIX,ts.net,TAILSCALE",
@@ -132,7 +137,7 @@ def insert_tailscale_rules(lines):
             # Find first non-comment, non-empty line after [Rule]
             stripped = line.strip()
             if stripped and not stripped.startswith("#"):
-                # Insert before the first actual rule
+                # Insert before the first actual rule (including DIRECT Tailscale rules)
                 return lines[:i] + tailscale_rules + lines[i:]
             # If we find another section header, insert before it
             if stripped.startswith("["):
