@@ -1,0 +1,13 @@
+#!name=SideStore Loopback
+#!desc=为 SideStore 提供 10.7.0.1 回环反射，替代 LocalDevVPN / StosVPN，无需切换 VPN 即可自动刷新（适用于 Surge iOS 5.23.0 ~ 6.1.x；Surge iOS 6.2.0+ 已移除 reflect 动作）
+#!system=ios
+
+[General]
+# SideStore 寻找回环网卡时会忽略带 IPv6 地址的 VPN 接口，必须禁用 VIF 的 IPv6。
+ipv6-vif = disabled
+# 主配置 tun-excluded-routes 排除了 10.0.0.0/8，需把 10.7.0.1/32 单独拉回 Surge VIF 处理。
+tun-included-routes = %INSERT% 10.7.0.1/32
+
+[IP Rewrite]
+# 将发往 10.7.0.1 的数据包源/目标地址对调并反射回本机（模拟 LocalDevVPN / StosVPN）。
+10.7.0.1 = reflect
