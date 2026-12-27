@@ -1,0 +1,24 @@
+# NAME: AppleIntelligence
+# DESC: Apple Intelligence / Siri / Private Cloud Compute / Relay rules for Surge RULE-SET. Policy is assigned by the RULE-SET line.
+# SOURCES: iab0x00/ProxyRules Rule/AppleIntelligence.txt, plus custom iOS 27.3 Apple Intelligence relay/quota/ACSE/location rules
+# TOTAL: 16
+
+# --- From iab0x00/ProxyRules Rule/AppleIntelligence.txt ---
+DOMAIN-WILDCARD,*mask*.apple-dns.net
+DOMAIN-WILDCARD,*mask*.icloud.com
+DOMAIN-WILDCARD,*siri*.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,guzzoni.apple.com
+
+# --- Custom additions (Relay / iOS 27.3 Apple Intelligence) ---
+DOMAIN,apple-relay.akamaized.net
+DOMAIN,apple-carry-relay.cloudflare.com
+DOMAIN-WILDCARD,p*-quota.icloud.com
+DOMAIN-WILDCARD,p*-acsegateway.icloud.com
+DOMAIN,gsp-ssl.ls.apple.com
+DOMAIN,configuration.ls.apple.com
